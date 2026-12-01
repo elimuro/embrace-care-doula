@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+---
+
+<BaseLayout title="Page not found" description="This page could not be found.">
+  <Hero title="Page not found" />
+  <section class="section">
+    <div class="wrap">
+      <p>That page is not here. You can return home, or reach me if you need support.</p>
+      <p>
+        <a class="btn" href="/">Home</a>
+        <a class="btn btn-outline" href="/contact">Reach Me</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
