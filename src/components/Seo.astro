@@ -1,0 +1,42 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  type?: "website" | "article";
+}
+
+const {
+  title,
+  description = site.description,
+  image = site.ogImage,
+  canonical,
+  type = "website",
+} = Astro.props;
+
+const pageTitle = !title
+  ? site.name
+  : title.includes(site.name)
+    ? title
+    : `${site.name} | ${title}`;
+
+const rawPath = canonical ?? Astro.url.pathname;
+const path = rawPath === "/" ? "/" : rawPath.replace(/\/+$/, "");
+const canonicalUrl = new URL(path, Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />

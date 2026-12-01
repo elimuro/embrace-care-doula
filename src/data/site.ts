@@ -1,6 +1,8 @@
 export const site = {
   name: "Embrace Care Doula",
   tagline: "Embracing and supporting the end of life journey",
+  description: "Embracing and supporting the end of life journey",
+  ogImage: "/images/og-default.jpg",
   phoneDisplay: "604-351-6306",
   phoneHref: "tel:+16043516306",
   facebook: "https://www.facebook.com/embracecaredoula/",
