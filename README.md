@@ -11,6 +11,8 @@ npm install
 npm run dev
 ```
 
+Raster photos are stored as base64 under `assets-b64/` and decoded into `public/` on `npm run dev` / `npm run build`.
+
 ## Build
 
 ```sh
