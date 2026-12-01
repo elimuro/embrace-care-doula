@@ -7,7 +7,7 @@ const src = join(root, "assets-b64");
 const dest = join(root, "public");
 
 async function walk(dir, rel = "") {
-  const entries = await readdir(dir, { withDirents: true });
+  const entries = await readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
     const nextRel = rel ? `${rel}/${entry.name}` : entry.name;
     const path = join(dir, entry.name);
