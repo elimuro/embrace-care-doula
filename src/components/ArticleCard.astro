@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  excerpt: string;
+  image: string;
+}
+
+const { href, title, excerpt, image } = Astro.props;
+---
+
+<article class="article-card">
+  <a href={href}>
+    <img src={image} alt="" />
+  </a>
+  <div class="body">
+    <h3>{title}</h3>
+    <p>{excerpt}</p>
+    <a class="btn btn-outline" href={href}>Read More</a>
+  </div>
+</article>

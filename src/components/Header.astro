@@ -1,0 +1,53 @@
+---
+import { nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isCurrent(href: string) {
+  if (href === "/") {
+    return path === "/";
+  }
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="brand-bar">
+    <div class="wrap brand-inner">
+      <a class="brand" href="/" aria-label="Embrace Care Doula home">
+        <img src="/images/lotus.svg" alt="" width="62" height="62" />
+        <span class="brand-text">
+          <span class="brand-name">embrace</span>
+          <span class="brand-sub">Care doula</span>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav-bar" id="site-nav">
+    <div class="wrap nav-inner">
+      {
+        nav.map((item) => (
+          <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector(".menu-toggle");
+  const navBar = document.querySelector(".nav-bar");
+
+  toggle?.addEventListener("click", () => {
+    const open = navBar?.classList.toggle("open") ?? false;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+</script>

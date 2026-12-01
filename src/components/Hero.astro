@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  image?: string;
+  home?: boolean;
+  article?: boolean;
+}
+
+const { title, image = "/images/hero.jpg", home = false, article = false } = Astro.props;
+const classes = ["hero", home && "hero-home", article && "hero-article"].filter(Boolean).join(" ");
+---
+
+<section class={classes} style={`background-image: url('${image}')`}>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-copy">
+    <h1 class="display" set:html={title} />
+    <div class="rule"></div>
+    <slot />
+  </div>
+</section>

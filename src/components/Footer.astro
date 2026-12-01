@@ -1,0 +1,29 @@
+---
+import { footerNav, site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <img src="/images/logo-white.svg" alt={site.name} width="196" />
+    <div>
+      <div class="footer-links">
+        {
+          footerNav.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))
+        }
+      </div>
+      <p><em>{site.tagline}</em></p>
+      <div class="footer-meta">
+        <a href={site.facebook} target="_blank" rel="noreferrer">
+          <img src="/images/facebook-white.svg" alt="Facebook" width="36" height="36" />
+        </a>
+        <a href={site.eolda} target="_blank" rel="noreferrer">
+          <img src="/images/eolda-logo.svg" alt="End of Life Doula Association" width="194" />
+        </a>
+        <a href={site.ddnbc} target="_blank" rel="noreferrer">Death Doula Network Of BC</a>
+      </div>
+      <div class="credit">Website by <a href={site.studio}>muro.studio</a></div>
+    </div>
+  </div>
+</footer>

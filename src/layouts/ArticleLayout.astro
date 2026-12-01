@@ -1,0 +1,55 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import { articleTitle, getArticle, getArticleNeighbors } from "../data/site";
+
+interface Props {
+  frontmatter: {
+    slug: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+const article = getArticle(frontmatter.slug);
+
+if (!article) {
+  throw new Error(`Unknown article slug: ${frontmatter.slug}`);
+}
+
+const { previous, next } = getArticleNeighbors(article.slug);
+const pageHeading = articleTitle(article.slug);
+---
+
+<BaseLayout
+  title={pageHeading}
+  description={article.description}
+  image={article.image}
+  canonical={`/article/${article.slug}`}
+>
+  <Hero title={article.heroTitle} image={article.image} article />
+  <div class="wrap article-nav">
+    {
+      previous ? (
+        <a class="btn btn-outline" href={`/article/${previous.slug}`}>
+          Previous
+        </a>
+      ) : (
+        <span></span>
+      )
+    }
+    {
+      next ? (
+        <a class="btn btn-outline" href={`/article/${next.slug}`}>
+          Next
+        </a>
+      ) : (
+        <span></span>
+      )
+    }
+  </div>
+  <section class="section">
+    <div class="wrap prose">
+      <slot />
+    </div>
+  </section>
+</BaseLayout>
