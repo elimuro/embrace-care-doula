@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import { site } from "../data/site";
+
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact us easily though email, phone or Facebook messenger"
+  canonical="/contact"
+>
+  <Hero title="Contact" />
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="card">
+        <p><strong>Nice to hear from you. I will reply shortly.</strong></p>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact-success">
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="honeypot">
+            <label>
+              Don’t fill this out: <input name="bot-field" />
+            </label>
+          </p>
+          <label class="field-title" for="name">Name</label>
+          <input id="name" type="text" name="name" placeholder="Enter your name" />
+          <label class="field-title" for="email">Email</label>
+          <input id="email" type="email" name="email" placeholder="Enter your email address" required />
+          <label class="field-title" for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Example Text" required></textarea>
+          <p>
+            <button class="btn btn-outline" type="submit">Submit</button>
+          </p>
+        </form>
+      </div>
+      <aside>
+        <div class="side-card">
+          <a href={site.phoneHref}>
+            <img src="/images/phone.svg" alt="" width="24" height="24" />
+            {site.phoneDisplay}
+          </a>
+        </div>
+        <div class="side-card">
+          <a href={site.facebook} target="_blank" rel="noreferrer">Embrace Care Doula on Facebook</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

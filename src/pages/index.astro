@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { articles, site } from "../data/site";
+---
+
+<BaseLayout
+  title="Home"
+  description={site.tagline}
+  image="/images/hero.jpg"
+  canonical="/"
+>
+  <Hero title="Embracing and supporting <br/>the end of life journey" home>
+    <a class="btn btn-white" href="/services">Services</a>
+  </Hero>
+
+  <section class="section lede">
+    <div class="wrap">
+      <h2>When someone you love is dying and you want that time to be the best it can be.</h2>
+      <p>
+        Or if you are looking for yourself, I understand you may be on an unimaginable journey. I
+        provide compassionate planning, education and resources to empower you to embrace this
+        final chapter.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h4>Articles</h4>
+      <div class="rule lilac"></div>
+      <p>Read more...</p>
+      <div class="cards">
+        {
+          articles.map((article) => (
+            <ArticleCard
+              href={`/article/${article.slug}`}
+              title={article.title}
+              excerpt={article.excerpt}
+              image={article.image}
+            />
+          ))
+        }
+      </div>
+      <div class="center">
+        <a class="btn" href="/articles">See all posts</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

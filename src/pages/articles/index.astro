@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { articles } from "../../data/site";
+---
+
+<BaseLayout
+  title="Read"
+  description="Writing to reflect on my own experiences and learn from them. I find healing in it. I hope it can help heal the hearts of others."
+  canonical="/articles"
+>
+  <Hero title="Articles" />
+  <section class="section">
+    <div class="wrap">
+      <h4>Blog</h4>
+      <div class="rule lilac"></div>
+      <p>
+        I write to reflect on my own experiences and learn from them. I find healing in it. I hope
+        it can help heal the hearts of others.
+      </p>
+      <div class="cards">
+        {
+          articles.map((article) => (
+            <ArticleCard
+              href={`/article/${article.slug}`}
+              title={article.title}
+              excerpt={article.excerpt}
+              image={article.image}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

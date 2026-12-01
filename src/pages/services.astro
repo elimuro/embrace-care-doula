@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+
+const services = [
+  {
+    title: "Meeting You Where You Are",
+    image: "/images/bench.jpg",
+    reverse: false,
+    extra: null as string | null,
+    body: "I will meet you where you are on your Journey. I will encourage open dialogue and facilitate difficult discussions. Together we can decide how my resources, referrals, and services best fit into your journey. I’m fiercely passionate about empowering you to make choices that ensure your wishes are honoured.",
+  },
+  {
+    title: "Empowering You to Plan Well",
+    image: "/images/pen-flower.jpeg",
+    reverse: true,
+    extra: "https://www2.gov.bc.ca/gov/content/family-social-supports/seniors/health-safety/advance-care-planning",
+    body: "I hope to empower you to handle what can often seem to be the burdening task of Advance Care Planning. Preplanning is a choice you can make to express your future health care and final wishes. It takes the burden off your loved ones and honours and ensures your end of life wishes are followed, which is worth putting pen to paper.",
+  },
+  {
+    title: "Respite, taking a little time",
+    image: "/images/breathe.jpeg",
+    reverse: false,
+    extra: null,
+    body: "As a friend or family member, it is true, caring for a loved one can be a very rewarding experience. However depending on the care, you may rarely be able to step outside your supporting role. Respite care allows you to maintain a healthy balance and support your emotional and mental well being. I would be honoured to give you time to breathe.",
+  },
+  {
+    title: "Vigil, holding space with a loved one.",
+    image: "/images/holding-hands.jpeg",
+    reverse: true,
+    extra: null,
+    body: "How do we support the mind, body and soul, of a dying person? Sitting bedside is one of the ways. Holding space with them, to be a witness to their emotions and validate them, all the while being present to your own. I can offer suggestions for things that you can do to comfort them while you are sitting at the death bed of someone you love. Should a time arise when your loved one may be alone, I would be privileged to hold that space for you.",
+  },
+  {
+    title: "Palliative Care Massage",
+    image: "/images/palliative.jpg",
+    reverse: false,
+    extra: null,
+    body: "I feel touch is so important. Palliative care massage addresses many symptom issues, the side effects of various treatments, the physical, psychological, social and emotional consequences of living with a terminal illness. Massage often promotes a greater sense of connection between the mind and body complexes. I hope to teach family members how to connect more deeply with their loved ones and carer through the power of massage. We all need to be touched.",
+  },
+  {
+    title: "When the Heart aches.",
+    image: "/images/heart.jpg",
+    reverse: true,
+    extra: null,
+    body: "In our hearts we all know death is a part of life, in fact, death gives us meaning to our existence because it reminds us how precious life is. But when death is expected or when it happens you may not be prepared for the intensity and duration of your emotions. Witnessing and experiencing the ebbs and flows of an end-of-life journey can be a draining process for all involved. I can provide support and services along the way.",
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Embrace Care Doula Services. Planning, palliative care massage and more"
+  image="/images/hero.jpg"
+  canonical="/services"
+>
+  <Hero title="Services" />
+
+  {
+    services.map((service) => (
+      <section class="section">
+        <div class:list={["wrap", "service", service.reverse && "reverse"]}>
+          {service.reverse && <img src={service.image} alt="" />}
+          <div>
+            <h4>{service.title}</h4>
+            <p>{service.body}</p>
+            <div class="meta-row">
+              <div class="meta">
+                <img src="/images/clock.svg" alt="" />
+                Varies
+              </div>
+              <div class="meta">
+                <img src="/images/dollar.svg" alt="" />
+                Varies
+              </div>
+            </div>
+            <a class="btn btn-outline" href="/contact">Get started</a>
+            {service.extra && (
+              <p>
+                <a href={service.extra} target="_blank" rel="noreferrer">
+                  Learn more
+                </a>
+              </p>
+            )}
+          </div>
+          {!service.reverse && <img src={service.image} alt="" />}
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
